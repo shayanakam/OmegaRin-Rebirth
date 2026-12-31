@@ -1,0 +1,11 @@
+
+
+# Local editor, exports, and release attachments
+/.godot/
+/release-assets/
+/*.exe
+/*.pck
+/.agent_queue/
+/.env
+/.env.*
+/export_credentials.cfg

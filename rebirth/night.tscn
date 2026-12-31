@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://rebirth/night.gd" id="1"]
+
+[ext_resource type="Script" path="res://rebirth/view.gd" id="3"]
+[ext_resource type="Script" path="res://rebirth/interface.gd" id="4"]
+[ext_resource type="PackedScene" path="res://rebirth/rooms/koi.tscn" id="koi"]
+
+[ext_resource type="PackedScene" path="res://rebirth/rooms/records.tscn" id="records"]
+[ext_resource type="PackedScene" path="res://rebirth/rooms/foundry.tscn" id="foundry"]
+[ext_resource type="PackedScene" path="res://rebirth/stage.tscn" id="rig"]
+
+[ext_resource type="Script" path="res://rebirth/workshop.gd" id="lab"]
+
+[node name="Night" type="Node2D"]
+script = ExtResource("1")
+rooms = Array[PackedScene]([ExtResource("koi"), ExtResource("records"), ExtResource("foundry")])
+
+[node name="Layout" type="Node" parent="."]
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Actors" type="Node2D" parent="World"]
+
+
+[node name="Models" parent="World" instance=ExtResource("rig")]
+
+[node name="Effects" type="Node2D" parent="World"]
+script = ExtResource("3")
+
+
+[node name="Interface" type="Node2D" parent="."]
+script = ExtResource("4")
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="Music" type="Node" parent="."]
+
+[node name="Air" type="AudioStreamPlayer" parent="Music"]
+
+[node name="Pulse" type="AudioStreamPlayer" parent="Music"]
+
+[node name="Drive" type="AudioStreamPlayer" parent="Music"]
+
+[node name="Workshop" type="Node2D" parent="."]
+z_index = 5
+visible = false
+script = ExtResource("lab")
+
+[node name="Backdrop" type="ColorRect" parent="Workshop"]
+z_index = -2
+offset_right = 1536.0
+offset_bottom = 864.0
+mouse_filter = 2
+color = Color(0.048, 0.045, 0.112, 1)
+
+[node name="Turntable" parent="Workshop" instance=ExtResource("rig")]
+z_index = -1

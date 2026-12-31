@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[node name="Records" type="Node2D"]
+metadata/name = "The Listening Room"
+metadata/brief = "A reel of tape. One hundred borrowed voices.|The engineers still run the wire upstairs.|Flip the desks to break their firing lanes."
+
+[node name="Cast" type="Node2D" parent="."]
+
+[node name="Patrol" type="Marker2D" parent="Cast"]
+position = Vector2(678, 720)
+metadata/role = 1
+metadata/delay = 0.26
+
+[node name="WestBurst" type="Marker2D" parent="Cast"]
+position = Vector2(608, 186)
+metadata/watch_angle = 72.0
+metadata/role = 2
+metadata/delay = 0.14
+
+[node name="EastBurst" type="Marker2D" parent="Cast"]
+position = Vector2(1250, 788)
+metadata/sentry = true
+metadata/role = 2
+metadata/delay = 0.61
+
+[node name="Scope" type="Marker2D" parent="Cast"]
+position = Vector2(1411, 339)
+metadata/role = 6
+metadata/delay = 0.77
+
+[node name="Blade" type="Marker2D" parent="Cast"]
+position = Vector2(1075, 404)
+metadata/role = 1
+metadata/delay = 0.62
+
+[node name="Technician" type="Marker2D" parent="Cast"]
+position = Vector2(867, 137)
+metadata/role = 7
+metadata/delay = 0.7
+
+[node name="Engineer" type="Marker2D" parent="Cast"]
+position = Vector2(1189, 151)
+metadata/role = 4
+metadata/delay = 0.1
+
+[node name="Cover" type="Node2D" parent="."]
+
+[node name="Reception" type="ReferenceRect" parent="Cover"]
+offset_left = 527.0
+offset_top = 299.0
+offset_right = 741.0
+offset_bottom = 404.0
+
+[node name="Records" type="ReferenceRect" parent="Cover"]
+offset_left = 538.0
+offset_top = 567.0
+offset_right = 702.0
+offset_bottom = 659.0
+
+[node name="Selectors" type="ReferenceRect" parent="Cover"]
+offset_left = 867.0
+offset_top = 479.0
+offset_right = 1111.0
+offset_bottom = 575.0
+
+[node name="Mix" type="ReferenceRect" parent="Cover"]
+offset_left = 1010.0
+offset_top = 219.0
+offset_right = 1189.0
+offset_bottom = 312.0
+
+[node name="Monitor" type="ReferenceRect" parent="Cover"]
+offset_left = 1112.0
+offset_top = 677.0
+offset_right = 1300.0
+offset_bottom = 759.0

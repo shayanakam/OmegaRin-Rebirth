@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[node name="MidnightKoi" type="Node2D"]
+metadata/name = "Midnight Koi"
+metadata/brief = "The kitchen is still open. Four guards inside.|Cut through to the lift. The woman in teal|knows who bought your sister’s voice."
+
+[node name="Cast" type="Node2D" parent="."]
+
+[node name="Bouncer" type="Marker2D" parent="Cast"]
+position = Vector2(557, 476)
+metadata/role = 1
+metadata/delay = 0.29
+
+[node name="Shooter" type="Marker2D" parent="Cast"]
+position = Vector2(1009, 357)
+metadata/role = 2
+metadata/delay = 0.19
+
+[node name="RelayKeeper" type="Marker2D" parent="Cast"]
+position = Vector2(878, 236)
+metadata/watch_angle = 72.0
+metadata/keeper = true
+metadata/role = 1
+metadata/delay = 0.24
+
+[node name="BackOffice" type="Marker2D" parent="Cast"]
+position = Vector2(1390, 676)
+metadata/role = 6
+metadata/delay = 0.58
+
+[node name="Cook" type="Marker2D" parent="Cast"]
+position = Vector2(491, 118)
+metadata/role = 3
+metadata/delivery = Vector2(585, 266)
+metadata/delay = 0.78
+
+[node name="Witness" type="Marker2D" parent="Cast"]
+position = Vector2(1130, 116)
+metadata/role = 4
+metadata/delay = 0.02
+
+[node name="Diner" type="Marker2D" parent="Cast"]
+position = Vector2(680, 786)
+metadata/role = 7
+metadata/delay = 0.6
+
+[node name="Cover" type="Node2D" parent="."]
+
+[node name="Booth" type="ReferenceRect" parent="Cover"]
+offset_left = 643.0
+offset_top = 224.0
+offset_right = 813.0
+offset_bottom = 322.0
+
+[node name="Table" type="ReferenceRect" parent="Cover"]
+offset_left = 969.0
+offset_top = 572.0
+offset_right = 1149.0
+offset_bottom = 670.0

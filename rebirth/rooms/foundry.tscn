@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[node name="Foundry" type="Node2D"]
+metadata/name = "The Last Broadcast"
+metadata/brief = "The Warden melts the tapes at sunrise.|His visor turns away a frontal shot. Bank it,|or slip behind him as he commits to a cut."
+
+[node name="Cast" type="Node2D" parent="."]
+
+[node name="Gate" type="Marker2D" parent="Cast"]
+position = Vector2(675, 479)
+metadata/role = 1
+metadata/delay = 0.16
+
+[node name="IronWarden" type="Marker2D" parent="Cast"]
+position = Vector2(1088, 475)
+metadata/role = 5
+metadata/delay = 0.38
+
+[node name="Tower" type="Marker2D" parent="Cast"]
+position = Vector2(1394, 813)
+metadata/sentry = true
+metadata/role = 6
+metadata/delay = 0.47
+
+[node name="Watch" type="Marker2D" parent="Cast"]
+position = Vector2(814, 121)
+metadata/watch_angle = 152.0
+metadata/role = 2
+metadata/delay = 0.75
+
+[node name="Blades" type="Marker2D" parent="Cast"]
+position = Vector2(488, 844)
+metadata/role = 1
+metadata/delay = 0.43
+
+[node name="Voice" type="Marker2D" parent="Cast"]
+position = Vector2(1192, 127)
+metadata/role = 4
+metadata/delay = 0.1
+
+[node name="Cover" type="Node2D" parent="."]
+
+[node name="Toolbench" type="ReferenceRect" parent="Cover"]
+offset_left = 519.0
+offset_top = 209.0
+offset_right = 706.0
+offset_bottom = 324.0
+
+[node name="Press" type="ReferenceRect" parent="Cover"]
+offset_left = 776.0
+offset_top = 633.0
+offset_right = 1019.0
+offset_bottom = 741.0
+
+[node name="Coils" type="ReferenceRect" parent="Cover"]
+offset_left = 1052.0
+offset_top = 279.0
+offset_right = 1275.0
+offset_bottom = 386.0
+
+[node name="Breaker" type="ReferenceRect" parent="Cover"]
+offset_left = 1235.0
+offset_top = 557.0
+offset_right = 1408.0
+offset_bottom = 642.0

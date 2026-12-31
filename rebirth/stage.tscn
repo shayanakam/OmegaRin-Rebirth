@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://rebirth/stage.gd" id="1"]
+
+[ext_resource type="Texture2D" path="res://rebirth/models/night_district.hdr" id="sky"]
+
+[sub_resource type="PanoramaSkyMaterial" id="district"]
+panorama = ExtResource("sky")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("district")
+radiance_size = 2
+
+[sub_resource type="Environment" id="night"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.026,0.036,0.085,1)
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+reflected_light_source = 2
+tonemap_mode = 3
+ssao_enabled = false
+ssao_radius = 24.0
+ssao_intensity = 2.1
+ssao_power = 1.5
+ssao_light_affect = 0.35
+glow_enabled = false
+glow_intensity = 0.4
+glow_hdr_threshold = 1.15
+adjustment_enabled = true
+adjustment_saturation = 1.05
+
+[sub_resource type="CameraAttributesPractical" id="lens"]
+resource_local_to_scene = true
+dof_blur_far_distance = 2980.0
+dof_blur_far_transition = 280.0
+dof_blur_amount = 0.025
+
+[node name="Models" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Stage" type="SubViewport" parent="."]
+size = Vector2i(1536,864)
+own_world_3d = true
+transparent_bg = false
+render_target_update_mode = 4
+
+[node name="Camera" type="Camera3D" parent="Stage"]
+environment = SubResource("night")
+attributes = SubResource("lens")
+projection = 1
+size = 864.0
+position = Vector3(0,0,1450)
+far = 6000.0
+current = true
+
+[node name="Key" type="DirectionalLight3D" parent="Stage"]
+rotation_degrees = Vector3(-36, -28, 0)
+light_color = Color(1, 0.81, 0.68, 1)
+light_energy = 1.32
+shadow_enabled = true
+shadow_bias = 0.02
+directional_shadow_mode = 1
+shadow_blur = 1.6
+shadow_opacity = 0.83
+directional_shadow_max_distance = 3720.0
+
+[node name="Fill" type="DirectionalLight3D" parent="Stage"]
+rotation_degrees = Vector3(10, 55, 0)
+light_color = Color(0.48, 0.59, 1, 1)
+light_energy = 0.92
+
+[node name="Kicker" type="DirectionalLight3D" parent="Stage"]
+rotation_degrees = Vector3(-18, 155, 0)
+light_color = Color(0.99,0.34,0.25,1)
+light_energy = 1.14
+
+[node name="Cast" type="Node3D" parent="Stage"]
